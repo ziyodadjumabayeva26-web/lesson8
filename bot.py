@@ -5,9 +5,11 @@ import asyncio
 from aiogram import Bot,Dispatcher,types,F
 from aiogram.filters import Command
 from buttons import send_contact
-from datas import add_to_db,show_users
+from datas import add_to_db,show_users,show_user_ids
 
 
+class AdminState(StatesGroup):
+    reklama = State()
 
 class RegState(StatesGroup):
     name=State()
@@ -51,8 +53,40 @@ async def save_all(sms:types.Message,state:FSMContext):
         phone=datas['nomer'],
         adress=datas['adress']
     )
+@dp.message(Command("send"))
+async def start_send(sms: types.Message, state: FSMContext):
+    if sms.from_user.id != admin_id:
+        return
 
+    await sms.answer("Reklama matnini yuboring:")
+    await state.set_state(AdminState.reklama)
 
+@dp.message(AdminState.reklama)
+async def send_reklama(sms: types.Message, state: FSMContext):
+    users = await show_user_ids()   # datas.py dagi funksiya
+
+    success = 0
+    failed = 0
+
+    for user in users:
+        user_id = int(user[0])   # ('123456789',) -> 123456789
+
+        try:
+            await bot.send_message(
+                chat_id=user_id,
+                text=sms.text
+            )
+            success += 1
+        except:
+            failed += 1
+
+    await sms.answer(
+        f"✅ Reklama yuborildi!\n\n"
+        f"Yuborildi: {success}\n"
+        f"Xatolik: {failed}"
+    )
+
+    await state.clear()
 
 
 

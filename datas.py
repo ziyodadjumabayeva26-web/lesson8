@@ -25,4 +25,11 @@ async def show_users():
         cursor.execute('''
 SELECT * FROM users
 ''')
-        
+       
+
+# Faqat user ID larni olish
+async def show_user_ids():
+    cursor.execute("""
+    SELECT id FROM users
+    """)
+    return cursor.fetchall() 
