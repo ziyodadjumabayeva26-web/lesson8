@@ -1,0 +1,16 @@
+    <header>
+        <ul>
+            <li style="background-color: aqua;"><a href="{{url_for('homepage')}}">home</a></li>
+            <li style="background-color: aqua;"><a href="{{url_for('contactspage')}}">contacts</a></li>
+            <li style="background-color: aqua;"><a href="{{url_for('aboutpage')}}">about</a></li>
+
+
+        </ul>
+
+
+    </header>
+<h1 style="background-color: aquamarine;">Contacts</h1>
+
+{% for i in nomerler%}
+    <p style="background-color: cyan;">{{i}}</p>
+{% endfor %}

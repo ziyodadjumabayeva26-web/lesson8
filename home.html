@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ziyoda Market</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --violet: #7b27d8;
+            --violet-dark: #5520a8;
+            --pink: #ef4b9a;
+            --ink: #16131d;
+            --muted: #77727f;
+            --line: #eceaf0;
+            --bg: #f7f7fa;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Manrope", sans-serif;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+        .topbar {
+            height: 38px;
+            background: #201a2b;
+            color: #dcd6e7;
+            font-size: 12px;
+        }
+        .topbar .container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+        .topbar a { color: inherit; text-decoration: none; margin-left: 18px; }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .nav { height: 78px; display: flex; align-items: center; gap: 18px; }
+        .logo {
+            color: var(--violet);
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -1px;
+            white-space: nowrap;
+        }
+        .catalog {
+            height: 46px;
+            border: 0;
+            border-radius: 10px;
+            padding: 0 16px;
+            background: #f1edf7;
+            color: #4e4658;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .search { flex: 1; display: flex; }
+        .search input {
+            width: 100%; height: 46px; border: 1.5px solid #b68adf;
+            border-right: 0; border-radius: 10px 0 0 10px;
+            padding: 0 18px; outline: none; font-family: inherit;
+        }
+        .search input:focus { border-color: var(--violet); }
+        .search button {
+            width: 52px; border: 0; border-radius: 0 10px 10px 0;
+            background: linear-gradient(135deg, #8e32df, #cb38ae);
+            color: white; cursor: pointer; font-size: 18px;
+        }
+        .nav-action { text-decoration: none; color: #554e60; text-align: center; font-size: 12px; min-width: 48px; }
+        .nav-action b { display: block; font-size: 20px; line-height: 22px; }
+        .nav-action span { display: block; margin-top: 3px; }
+
+        .categories { background: white; }
+        .categories .container { display: flex; gap: 28px; overflow-x: auto; height: 48px; align-items: center; }
+        .categories a { color: #5d5864; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+        .categories a:first-child { color: var(--violet); }
+
+        main { padding: 24px 0 60px; }
+        .hero {
+            min-height: 250px;
+            border-radius: 18px;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(62,20,117,.95) 0%, rgba(103,34,175,.75) 48%, rgba(197,64,155,.18) 100%),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85") center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            margin-bottom: 28px;
+        }
+        .hero-content { max-width: 520px; padding: 44px; }
+        .hero .tag {
+            display: inline-block; padding: 7px 11px; border-radius: 30px;
+            background: rgba(255,255,255,.16); font-size: 12px; font-weight: 700;
+        }
+        .hero h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.02; margin: 16px 0 12px; letter-spacing: -2px; }
+        .hero p { margin: 0 0 22px; color: #eee8f6; }
+        .hero a {
+            display: inline-block; background: white; color: var(--violet);
+            text-decoration: none; border-radius: 10px; padding: 12px 18px;
+            font-weight: 800; font-size: 13px;
+        }
+
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 16px; }
+        .section-head h2 { margin: 0; font-size: 25px; letter-spacing: -1px; }
+
+        .products { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+        .card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #efedf2;
+            transition: .25s ease;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 16px 35px rgba(55,42,74,.12); }
+        .image-wrap { position: relative; height: 230px; background: #f1f0f3; overflow: hidden; }
+        .image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+        .heart {
+            position: absolute; right: 10px; top: 10px; width: 34px; height: 34px;
+            border-radius: 50%; border: 0; background: rgba(255,255,255,.92);
+            color: #77727f; cursor: pointer; font-size: 18px;
+        }
+        .discount {
+            position: absolute; left: 10px; bottom: 10px; background: var(--pink);
+            color: white; border-radius: 6px; padding: 5px 7px; font-size: 11px; font-weight: 800;
+        }
+        .card-body { padding: 12px; }
+        .price { color: var(--violet); font-size: 19px; font-weight: 800; }
+        .old-price { color: #9b96a1; font-size: 11px; text-decoration: line-through; margin-left: 5px; }
+        .title { height: 40px; margin: 8px 0 10px; overflow: hidden; color: #605a67; font-size: 13px; line-height: 20px; }
+        .rating { color: #f2a900; font-size: 12px; margin-bottom: 10px; }
+        .buy {
+            width: 100%; height: 38px; border: 0; border-radius: 8px;
+            background: var(--violet); color: white; font-weight: 800;
+            cursor: pointer; font-family: inherit;
+        }
+        .buy:hover { background: var(--violet-dark); }
+
+        .empty {
+            grid-column: 1 / -1; background: white; border: 1px dashed #d9d3df;
+            border-radius: 14px; padding: 50px 20px; text-align: center; color: var(--muted);
+        }
+        .empty a { color: var(--violet); font-weight: 800; }
+
+        footer { background: #21192d; color: #aaa3b3; padding: 36px 0; }
+        footer .container { display: flex; justify-content: space-between; }
+
+        @media (max-width: 980px) {
+            .products { grid-template-columns: repeat(3, 1fr); }
+            .catalog { display: none; }
+        }
+        @media (max-width: 640px) {
+            .topbar { display: none; }
+            .nav { height: auto; padding: 12px 0; flex-wrap: wrap; }
+            .logo { width: calc(100% - 160px); }
+            .nav-action { flex: 1; }
+            .search { order: 5; flex-basis: 100%; }
+            .categories { display: none; }
+            main { padding-top: 16px; }
+            .hero { min-height: 220px; }
+            .hero-content { padding: 26px; }
+            .hero h1 { font-size: 38px; }
+            .products { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .image-wrap { height: 190px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <div class="container">
+            <span>O‘zbekiston bo‘ylab tez yetkazib berish</span>
+            <div><a href="#">Sotuvchi bo'lish</a><a href="#">Yordam</a></div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a class="logo" href="{{ url_for('homepage') }}">ZIYODA</a>
+                <button class="catalog" type="button">☰ &nbsp; Katalog</button>
+                <form class="search" action="#">
+                    <input type="search" placeholder="Mahsulotlarni qidirish">
+                    <button type="submit" aria-label="Qidirish">⌕</button>
+                </form>
+                <a class="nav-action" href="#"><b>♙</b><span>Kirish</span></a>
+                <a class="nav-action" href="#"><b>♡</b><span>Tanlangan</span></a>
+                <a class="nav-action" href="#"><b>⌑</b><span>Savat</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="categories">
+        <div class="container">
+            <a href="#">Ayollar uchun</a><a href="#">Erkaklar uchun</a>
+            <a href="#">Bolalar</a><a href="#">Poyabzal</a>
+            <a href="#">Aksessuarlar</a><a href="#">Elektronika</a>
+            <a href="#">Uy va dekor</a><a href="#">Go‘zallik</a>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="tag">Yangi kolleksiya</span>
+                    <h1>Sevimli narsalar bilan tanishing</h1>
+                    <p>Yangi chegirmalar va eng yaxshi takliflar faqat shu yerda.</p>
+                    <a href="#products">Mahsulotlarni ko‘rish →</a>
+                </div>
+            </section>
+
+            <div class="section-head">
+                <h2>Ommabop mahsulotlar</h2>
+            </div>
+
+            <section class="products" id="products">
+                {% for product in producktlar %}
+                <article class="card">
+                    <div class="image-wrap">
+                        <img src="{{ product.image }}" alt="{{ product.title }}" onerror="this.onerror=null;this.src='https://placehold.co/600x700/f1edf7/7b27d8?text=Ziyoda'">
+                        <button class="heart" type="button" aria-label="Tanlash">♡</button>
+                        <span class="discount">-20%</span>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <span class="price">{{ product.price }} so‘m</span>
+                            <span class="old-price">{{ (product.price * 1.25)|round|int }} so‘m</span>
+                        </div>
+                        <div class="rating">★ 4.9 &nbsp; <span style="color:#9b96a1">(124 sharh)</span></div>
+                        <div class="title">{{ product.title }} — {{ product.description }}</div>
+                        <button class="buy" type="button">Savatga qo‘shish</button>
+                    </div>
+                </article>
+                {% else %}
+                <div class="empty">
+                    Hozircha mahsulotlar yo‘q. <a href="{{ url_for('add_product') }}">Birinchi mahsulotni qo‘shing</a>
+                </div>
+                {% endfor %}
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <strong>ZIYODA Market</strong>
+            <span>© 2026 — hammasi siz uchun</span>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.heart').forEach(function(button) {
+            button.addEventListener('click', function() {
+                this.textContent = this.textContent === '♡' ? '♥' : '♡';
+                this.style.color = this.textContent === '♥' ? '#ef4b9a' : '#77727f';
+            });
+        });
+
+        document.querySelectorAll('.buy').forEach(function(button) {
+            button.addEventListener('click', function() {
+                this.textContent = 'Savatga qo‘shildi ✓';
+                this.style.background = '#1b9a66';
+                setTimeout(function() {
+                    button.textContent = 'Savatga qo‘shish';
+                    button.style.background = '';
+                }, 1800);
+            });
+        });
+    </script>
+</body>
+</html>
